@@ -18,5 +18,15 @@
       "live": true,
       "publishedAt": "2026-11-22T23:13:05Z"
     }
+  ],
+  "deploymentEvidence": [
+    {
+      "releaseId": 454820358,
+      "releaseCommit": "2e213acdbc53fecb64735b1ada5b8751460ccbb2",
+      "kind": "workflow_run",
+      "sha": "554e9f555195beabe938231517c491d36c1fcce0",
+      "id": 46307659817,
+      "url": "https://github.com/ahesh001/labor/actions/runs/46307659817"
+    }
   ]
 }
