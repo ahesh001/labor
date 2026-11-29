@@ -6,11 +6,6 @@ on:
   push:
     branches:
       - master
-permissions:
-  contents: write
-  actions: write
-  checks: write
-
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
@@ -27,29 +22,9 @@ jobs:
         run: |
           test -n "$VITE_FIREBASE_API_KEY" || { echo 'Missing LABORTRACKER_FIREBASE_API_KEY repository secret'; exit 1; }
           npm run build
-      - name: Prepare the controlled v1.0.1 release
-        id: gate_release
-        if: startsWith(github.event.head_commit.message, '[release-gate-test:v1.0.1]')
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const gate = require('./.github/scripts/release-gate-test.cjs');
-            await gate.prepare({ github, context, core });
-      - name: Controlled failure before Firebase upload
-        if: steps.gate_release.outputs.release_id != '' && github.run_attempt == '1'
-        run: |
-          echo 'Expected test failure: production Hosting has not been changed.'
-          exit 1
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_LABORTRACKER_CAB93 }}
           channelId: live
           projectId: labortracker-cab93
-      - name: Promote verified production release
-        if: steps.gate_release.outputs.release_id != ''
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const gate = require('./.github/scripts/release-gate-test.cjs');
-            await gate.promote({ github, context, core });
