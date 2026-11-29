@@ -2,9 +2,23 @@
   "schemaVersion": 1,
   "repo": "ahesh001/labor",
   "confirmedLiveReleaseIds": [
-    454820358
+    454820358,
+    462671720
   ],
   "posts": [
+    {
+      "slug": "release-ahesh001-labor-75364fce4ee0",
+      "title": "LaborTracker — LaborTracker v1.0.1 — deployment-verified announcements",
+      "date": "2026-11-29",
+      "summary": "LaborTracker: This patch packages deployment-aware Heshware release announcements and verifies their production deployment gate. Stable releases are announced only when their tagged commit is included in a successful production deployment. Failed deployments, previews, drafts, and prereleases do not qualify. Repeated deployment c…",
+      "category": "Project release",
+      "project": "LaborTracker",
+      "source": "https://github.com/ahesh001/labor/releases/tag/v1.0.1",
+      "body": "## Live release\n\nLaborTracker v1.0.1 is a published stable release marked live for Heshware announcements.\n\n## Release notes\n\nThis patch packages deployment-aware Heshware release announcements and verifies their production deployment gate. Stable releases are announced only when their tagged commit is included in a successful production deployment. Failed deployments, previews, drafts, and prereleases do not qualify. Repeated deployment checks do not create duplicate launch announcements. There are no new end-user application features in this patch. GitHub release publication alone does not confirm production availability; Heshware announces this version only after the matching production deployment succeeds.",
+      "releaseId": 462671720,
+      "live": true,
+      "publishedAt": "2026-11-29T21:14:15Z"
+    },
     {
       "slug": "release-ahesh001-labor-a1590b1e75d3",
       "title": "LaborTracker — LaborTracker v1.0.0",
@@ -27,6 +41,14 @@
       "sha": "554e9f555195beabe938231517c491d36c1fcce0",
       "id": 46307659817,
       "url": "https://github.com/ahesh001/labor/actions/runs/46307659817"
+    },
+    {
+      "releaseId": 462671720,
+      "releaseCommit": "b5466dd054f5f2fc870bac666b62c63ca3f8bf0d",
+      "kind": "workflow_run",
+      "sha": "b5466dd054f5f2fc870bac666b62c63ca3f8bf0d",
+      "id": 46310976761,
+      "url": "https://github.com/ahesh001/labor/actions/runs/46310976761"
     }
   ]
 }
