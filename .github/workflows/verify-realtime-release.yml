@@ -1,0 +1,48 @@
+name: Verify real-time v1.0.2 release delivery
+
+on:
+  workflow_run:
+    workflows: [Deploy to Firebase Hosting on merge]
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  publish_verified_patch:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      startsWith(github.event.workflow_run.head_commit.message, '[realtime-release-test:v1.0.2]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const scope = context.repo;
+            const tag = 'v1.0.2';
+            const { data: run } = await github.rest.actions.getWorkflowRun({ ...scope, run_id: context.payload.workflow_run.id });
+            if (context.repo.owner !== 'ahesh001' || context.repo.repo !== 'labor' ||
+                run.status !== 'completed' || run.conclusion !== 'success' || run.event !== 'push' ||
+                run.head_branch !== 'master' || run.head_repository.full_name !== 'ahesh001/labor' ||
+                run.path.split('@')[0] !== '.github/workflows/firebase-hosting-merge.yml') {
+              throw new Error('A successful Labor production deployment is required');
+            }
+            const { data: file } = await github.rest.repos.getContent({ ...scope, path: 'package.json', ref: run.head_sha });
+            if (JSON.parse(Buffer.from(file.content, 'base64').toString()).version !== '1.0.2') throw new Error('Unexpected package version');
+            let release;
+            try { ({ data: release } = await github.rest.repos.getReleaseByTag({ ...scope, tag })); }
+            catch (error) {
+              if (error.status !== 404) throw error;
+              ({ data: release } = await github.rest.repos.createRelease({
+                ...scope, tag_name: tag, target_commitish: run.head_sha,
+                name: 'LaborTracker v1.0.2 — real-time release announcements',
+                body: 'Labor release announcements now reach Heshware through a direct real-time feed after production deployment verification.\n\n- Removes the several-minute raw GitHub CDN delay.\n- Uses short-lived GitHub identities instead of stored cross-repository keys.\n- Keeps failed deployments, previews, drafts and prereleases unannounced.\n- Preserves read/dismissed state and prevents duplicate launch notifications.\n\nThis patch updates release delivery and version metadata; it does not add new end-user LaborTracker features.',
+                draft: false, prerelease: false, make_latest: 'true'
+              }));
+            }
+            const { data: tagged } = await github.rest.repos.getCommit({ ...scope, ref: 'refs/tags/' + tag });
+            if (tagged.sha !== run.head_sha || release.draft || release.prerelease) throw new Error('Release does not match the verified production deployment');
+            await github.rest.actions.createWorkflowDispatch({ ...scope, workflow_id: 'heshware-project-blog.yml', ref: 'master' });
+            core.info('Created verified live release ' + release.id + ': ' + release.html_url);
