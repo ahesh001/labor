@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "repo": "ahesh001/labor",
+  "confirmedLiveReleaseIds": [
+    454820358
+  ],
+  "posts": [
+    {
+      "slug": "release-ahesh001-labor-a1590b1e75d3",
+      "title": "LaborTracker — LaborTracker v1.0.0",
+      "date": "2026-11-22",
+      "summary": "LaborTracker: LaborTracker’s first tagged web release matches the build running on Firebase Hosting. Highlights Staff can manage deliveries, crew assignments, and work hours. Signed-in customers can view tracking updates published to their accounts. The Settings page includes text size, contrast, and reduced motion controls. The…",
+      "category": "Project release",
+      "project": "LaborTracker",
+      "source": "https://github.com/ahesh001/labor/releases/tag/v1.0.0",
+      "body": "## Live release\n\nLaborTracker v1.0.0 is a published stable release marked live for Heshware announcements.\n\n## Release notes\n\nLaborTracker’s first tagged web release matches the build running on Firebase Hosting. Highlights Staff can manage deliveries, crew assignments, and work hours. Signed-in customers can view tracking updates published to their accounts. The Settings page includes text size, contrast, and reduced motion controls. The Optional preferences menu opens without moving the other settings. Firebase Hosting now deploys automatically from the default branch. This release includes the Vite and re2js security updates, plus the Supported Versions Bot. Operational records are currently stored in each browser. Guest order lookup requires a separate backend rollout. Commercial checkout and paid access are planned.",
+      "releaseId": 454820358,
+      "live": true,
+      "publishedAt": "2026-11-22T23:13:05Z"
+    }
+  ]
+}
