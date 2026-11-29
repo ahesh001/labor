@@ -1,0 +1,9 @@
+{
+  "repo": "ahesh001/labor",
+  "id": "12fa93069cd05fca40a1347f05a88d5de95befbf",
+  "date": "2026-11-29",
+  "title": "LaborTracker: fix: track generated public blog notes when runtime JSON is ignored",
+  "summary": "LaborTracker: fix: track generated public blog notes when runtime JSON is ignored",
+  "source": "https://github.com/ahesh001/labor/commit/12fa93069cd05fca40a1347f05a88d5de95befbf",
+  "body": "This project update summarizes public commits on the default branch.\n\n## Changes in this update\n\n- fix: track generated public blog notes when runtime JSON is ignored\n\nThese are repository changes, not a claim that the feature has been deployed or independently validated."
+}
